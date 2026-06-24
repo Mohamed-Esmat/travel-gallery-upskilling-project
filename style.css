@@ -1,0 +1,204 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Arial", sans-serif;
+  background: #ddd;
+  padding: 2rem;
+}
+
+.gallery-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+h1 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 2rem;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.gallery-item:hover {
+  transform: translateY(-5px);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-item .caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.85);
+  color: white;
+  padding: 1rem;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+.gallery-item:hover .caption {
+  transform: translateY(0);
+}
+
+.gallery-item .caption p {
+  display: none;
+}
+
+.modal-caption h3 {
+  font-size: 1.7rem;
+  margin-bottom: 0.5rem;
+  color: #fff;
+}
+
+.modal-caption p {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Modal styles */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  z-index: 1000;
+  padding: 0.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.modal.active {
+  opacity: 1;
+  pointer-events: all;
+  display: flex;
+}
+
+.modal-content {
+  max-width: 90%;
+  max-height: 90vh;
+  position: relative;
+}
+
+.modal-image {
+  width: 35rem;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 7px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 768px) {
+  .modal-image {
+    width: 100%;
+  }
+}
+
+.close-button {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  font-size: 1.7rem;
+  padding: 0.5rem;
+  width: 3rem;
+  height: 3rem;
+  background: #333;
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: background-color 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .close-button {
+    top: 1rem;
+    right: 1rem;
+    font-size: 1.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
+.close-button:hover {
+  background: #666;
+}
+
+.modal-caption {
+  position: absolute;
+  bottom: -8rem;
+  left: 0;
+  right: 0;
+  color: white;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+/* Navigation arrows */
+.nav-button {
+  width: 55px;
+  height: 55px;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: #333;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 1.5rem;
+  border-radius: 50%;
+  transition: background-color 0.3s ease;
+}
+
+.nav-button:hover {
+  background: #666;
+}
+
+.prev-button {
+  left: 3.5rem;
+}
+
+.next-button {
+  right: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .prev-button {
+    left: 1.8rem;
+  }
+
+  .next-button {
+    right: -1.8rem;
+  }
+}
